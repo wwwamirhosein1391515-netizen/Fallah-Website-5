@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کانال عمو فلاح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --primary-dark: #5a52d5;
+            --secondary: #f64f8b;
+            --accent: #00d2ff;
+            --bg-dark: #0f0f1a;
+            --bg-card: rgba(255,255,255,0.05);
+            --bg-card-hover: rgba(255,255,255,0.09);
+            --glass: rgba(255,255,255,0.08);
+            --glass-border: rgba(255,255,255,0.15);
+            --text-primary: #f0f0ff;
+            --text-secondary: #a0a0c0;
+            --text-muted: #606080;
+            --success: #00d97e;
+            --danger: #ff4d6d;
+            --warning: #ffb703;
+            --info: #48cae4;
+            --font-size: 15px;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow: 0 10px 40px rgba(0,0,0,0.4);
+            --shadow-glow: 0 0 50px rgba(108,99,255,0.3);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            direction: rtl;
+            font-size: var(--font-size);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 10%, rgba(108,99,255,0.2) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(246,79,139,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 50% 50%, rgba(0,210,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body > * { position: relative; z-index: 1; }
+
+        .page { display:none; opacity:0; }
+        .page.active {
+            display: block;
+            animation: pageIn 0.6s cubic-bezier(.22,1,.36,1) forwards;
+        }
+
+        @keyframes pageIn {
+            from { opacity:0; transform:translateY(30px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width:8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius:10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius:10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+
+        /* ===== GLASS CARD ===== */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 26px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s cubic-bezier(.22,1,.36,1);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+        .btn:active { transform: translateY(0) scale(.96); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 5px 25px rgba(108,99,255,0.45);
+        }
+        .btn-primary:hover { box-shadow: 0 10px 35px rgba(108,99,255,0.65); }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.12);
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-secondary:hover { 
+            background: rgba(255,255,255,0.18); 
+            color: var(--text-primary);
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .btn-danger {
+            background: rgba(255,77,109,0.18);
+            color: var(--danger);
+            border: 1px solid rgba(255,77,109,0.35);
+        }
+        .btn-danger:hover { 
+            background: rgba(255,77,109,0.28); 
+            border-color: rgba(255,77,109,0.5);
+        }
+
+        .btn-success {
+            background: rgba(0,217,126,0.18);
+            color: var(--success);
+            border: 1px solid rgba(0,217,126,0.35);
+        }
+        .btn-success:hover { 
+            background: rgba(0,217,126,0.28);
+            border-color: rgba(0,217,126,0.5);
+        }
+
+        .btn-warning {
+            background: rgba(255,183,3,0.18);
+            color: var(--warning);
+            border: 1px solid rgba(255,183,3,0.35);
+        }
+        .btn-warning:hover { 
+            background: rgba(255,183,3,0.28);
+            border-color: rgba(255,183,3,0.5);
+        }
+
+        .btn-info {
+            background: rgba(72,202,228,0.18);
+            color: var(--info);
+            border: 1px solid rgba(72,202,228,0.35);
+        }
+        .btn-info:hover { 
+            background: rgba(72,202,228,0.28);
+            border-color: rgba(72,202,228,0.5);
+        }
+
+        .btn-block { width: 100%; padding: 16px; font-size: 15px; }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group { margin-bottom: 22px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 18px;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+            transition: all .3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(108,99,255,0.1);
+            box-shadow: 0 0 0 4px rgba(108,99,255,0.18);
+        }
+
+        .form-control option { background: #1a1a2e; color: var(--text-primary); }
+        .form-control::placeholder { color: var(--text-muted); }
+
+        .error-msg {
+            display: none;
+            padding: 14px 18px;
+            background: rgba(255,77,109,0.18);
+            border: 1.5px solid rgba(255,77,109,0.35);
+            border-radius: var(--radius-sm);
+            color: var(--danger);
+            font-size: 13px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        .error-msg.show { display:block; animation: shake .4s; }
+
+        @keyframes shake {
+            0%,100%{transform:translateX(0)}
+            25%{transform:translateX(-10px)}
+            75%{transform:translateX(10px)}
+        }
+
+        .hidden { display:none !important; }
+
+        /* ===== LOGIN PAGE ===== */
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 56px 46px;
+            animation: slideDown .7s cubic-bezier(.22,1,.36,1);
+        }
+
+        @keyframes slideDown {
+            from { opacity:0; transform:translateY(-50px) scale(.95); }
+            to   { opacity:1; transform:translateY(0) scale(1); }
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .login-logo .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(108,99,255,0.6);
+        }
+
+        .login-logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .login-logo p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* ===== USER PAGE NAVBAR ===== */
+        .navbar {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15,15,26,0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-brand .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(108,99,255,0.4);
+        }
+
+        .nav-brand h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-brand span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 56px 28px;
+        }
+
+        .page-hero {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .page-hero h1 {
+            font-size: 44px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            font-size: 17px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px,1fr));
+            gap: 32px;
+        }
+
+        /* ===== CONTENT CARDS ===== */
+        .content-item {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all .4s cubic-bezier(.22,1,.36,1);
+        }
+
+        .content-item:hover {
+            transform: translateY(-10px);
+            border-color: rgba(108,99,255,0.45);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .content-media {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .content-body {
+            padding: 26px;
+        }
+
+        .content-body h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-body p {
+            color: var(--text-secondary);
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .poem-card {
+            background: linear-gradient(135deg, rgba(108,99,255,0.12), rgba(0,210,255,0.08));
+            border: 1.5px solid rgba(108,99,255,0.3);
+            border-radius: var(--radius);
+            padding: 40px;
+            cursor: default;
+        }
+
+        .poem-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(108,99,255,0.5);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .poem-card h3 {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .poem-author {
+            text-align: center;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
+        .poem-text {
+            color: var(--text-secondary);
+            line-height: 3.2;
+            font-size: 17px;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        .music-card {
+            background: linear-gradient(135deg, rgba(246,79,139,0.1), rgba(108,99,255,0.1));
+            border: 1.5px solid rgba(246,79,139,0.25);
+            border-radius: var(--radius);
+            padding: 32px;
+            cursor: default;
+        }
+
+        .music-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(246,79,139,0.5);
+            box-shadow: 0 0 50px rgba(246,79,139,0.2);
+        }
+
+        .music-icon {
+            font-size: 44px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .music-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .music-artist {
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .music-card audio {
+            width: 100%;
+            filter: invert(1) hue-rotate(200deg);
+            border-radius: 10px;
+        }
+
+        .no-content {
+            grid-column: 1/-1;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 17px;
+            padding: 100px 20px;
+        }
+
+        .no-content::before {
+            content: '📭';
+            display: block;
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        /* ===== ZOOM MODAL ===== */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.96);
+            animation: fadeIn .3s;
+        }
+
+        .zoom-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+        .zoom-inner {
+            max-width: 94%;
+            max-height: 94%;
+            animation: zoomIn .5s cubic-bezier(.22,1,.36,1);
+        }
+
+        @keyframes zoomIn {
+            from{transform:scale(.75);opacity:0}
+            to{transform:scale(1);opacity:1}
+        }
+
+        .zoom-inner img,
+        .zoom-inner video {
+            max-width:100%;
+            max-height:92vh;
+            border-radius:16px;
+        }
+
+        .zoom-close {
+            position: absolute;
+            top: 30px;
+            right: 32px;
+            width: 54px;
+            height: 54px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            border: 1.5px solid rgba(255,255,255,0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all .35s;
+        }
+
+        .zoom-close:hover {
+            background: rgba(255,255,255,0.25);
+            transform: rotate(90deg) scale(1.15);
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: rgba(255,255,255,0.04);
+            border-top: 1.5px solid var(--glass-border);
+            padding: 64px 28px;
+            margin-top: 96px;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap: 48px;
+        }
+
+        .footer-col h3 {
+            color: var(--primary);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            line-height: 2.2;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .social-link {
+            padding: 10px 22px;
+            background: var(--glass);
+            border: 1.5px solid var(--glass-border);
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all .3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-link {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: color .3s;
+        }
+
+        .contact-link:hover { color: var(--primary); }
+
+        /* ===== SUPPORT BOX ===== */
+        .support-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px 72px;
+        }
+
+        .support-box {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 40px;
+        }
+
+        .support-box h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .messages-box {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 28px;
+            padding: 24px;
+            background: rgba(0,0,0,0.3);
+            border-radius: var(--radius-sm);
+            border: 1.5px solid rgba(255,255,255,0.06);
+        }
+
+        .message {
+            margin-bottom: 18px;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            animation: msgIn .35s ease;
+        }
+
+        @keyframes msgIn {
+            from{opacity:0;transform:translateX(-20px)}
+            to{opacity:1;transform:translateX(0)}
+        }
+
+        .message.user {
+            background: rgba(108,99,255,0.15);
+            border: 1.5px solid rgba(108,99,255,0.25);
+            margin-left: 50px;
+        }
+
+        .message.admin {
+            background: rgba(246,79,139,0.1);
+            border: 1.5px solid rgba(246,79,139,0.25);
+            margin-right: 50px;
+        }
+
+        .msg-header {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .msg-text { 
+            color: var(--text-secondary); 
+            line-height: 2;
+            font-size: 14px; 
+        }
+        
+        .msg-time { 
+            font-size: 11px; 
+            color: var(--text-muted); 
+            margin-top: 8px; 
+        }
+
+        .support-form-row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .support-form-row textarea {
+            flex: 1;
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .support-form-row .btn { align-self: flex-end; }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-layout {
+            display: flex;
+            min-height: calc(100vh - 75px);
+        }
+
+        /* Admin Navbar */
+        .admin-navbar {
+            background: rgba(15,15,26,0.95);
+            backdrop-filter: blur(25px);
+            border-bottom: 1.5px solid var(--glass-border);
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .admin-brand .brand-pill {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: .6px;
+            box-shadow: 0 4px 15px rgba(108,99,255,0.4);
+        }
+
+        .admin-brand h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Admin Sidebar */
+        .admin-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.03);
+            border-left: 1.5px solid var(--glass-border);
+            padding: 32px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            padding: 0 24px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 14px;
+        }
+
+        .sidebar-divider {
+            height: 1.5px;
+            background: var(--glass-border);
+            margin: 20px 24px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 24px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all .3s;
+            border-right: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.05);
+            padding-right: 30px;
+        }
+
+        .menu-item.active {
+            color: var(--primary);
+            background: rgba(108,99,255,0.12);
+            border-right-color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item .menu-icon {
+            font-size: 18px;
+            width: 22px;
+            text-align: center;
+        }
+
+        /* Admin Main */
+        .admin-main {
+            flex: 1;
+            background: rgba(0,0,0,0.25);
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .admin-section { display:none; }
+        .admin-section.active {
+            display: block;
+            animation: sectionIn .5s cubic-bezier(.22,1,.36,1);
+        }
+
+        @keyframes sectionIn {
+            from{opacity:0;transform:translateY(20px)}
+            to{opacity:1;transform:translateY(0)}
+        }
+
+        .section-header {
+            margin-bottom: 36px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to left, var(--primary), transparent);
+            margin-bottom: 36px;
+            border-radius: 99px;
+        }
+
+        /* Upload Form */
+        .upload-form-wrap {
+            max-width: 700px;
+        }
+
+        .file-drop {
+            border: 2px dashed rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+            padding: 32px;
+            text-align: center;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .35s;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .file-drop:hover {
+            border-color: var(--primary);
+            background: rgba(108,99,255,0.08);
+        }
+
+        .file-drop img,
+        .file-drop video,
+        .file-drop audio {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+        }
+
+        .file-drop .drop-text {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .file-drop .drop-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        /* Manage Grid */
+        .manage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+            gap: 24px;
+        }
+
+        .manage-card {
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all .35s;
+        }
+
+        .manage-card:hover {
+            border-color: rgba(108,99,255,0.35);
+            transform: translateY(-5px);
+        }
+
+        .manage-card-media {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .manage-card-body { padding: 20px; }
+        .manage-card-body h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .manage-card-body p {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .manage-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .poem-manage-card {
+            background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(0,210,255,0.05));
+            border-color: rgba(108,99,255,0.25);
+        }
+
+        .poem-manage-card h4 { color: var(--primary); }
+
+        .poem-preview-text {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 2.4;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            white-space: pre-line;
+        }
+
+        /* Settings Grid */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .settings-card {
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all .35s;
+        }
+
+        .settings-card:hover { 
+            border-color: rgba(108,99,255,0.35);
+            transform: translateY(-3px);
+        }
+
+        .settings-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .color-row label { 
+            color: var(--text-secondary); 
+            font-size: 13px; 
+            flex: 1; 
+        }
+
+        .color-row input[type="color"] {
+            width: 56px;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            padding: 3px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .color-val {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: monospace;
+            width: 68px;
+        }
+
+        /* Users Table */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1.5px solid var(--glass-border);
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .users-table th,
+        .users-table td {
+            padding: 18px 24px;
+            text-align: right;
+        }
+
+        .users-table th {
+            background: rgba(108,99,255,0.18);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            border-bottom: 1.5px solid var(--glass-border);
+        }
+
+        .users-table td {
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .users-table tr:last-child td { border-bottom: none; }
+        .users-table tr:hover td { background: rgba(255,255,255,0.04); }
+
+        /* Font Control - Admin Only */
+        .font-control {
+            position: fixed;
+            bottom: 32px;
+            left: 32px;
+            background: rgba(15,15,26,0.92);
+            backdrop-filter: blur(25px);
+            border: 1.5px solid var(--glass-border);
+            padding: 14px 18px;
+            border-radius: 16px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .font-control span {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        .font-btn {
+            width: 38px;
+            height: 38px;
+            background: rgba(108,99,255,0.18);
+            border: 1.5px solid rgba(108,99,255,0.35);
+            color: var(--primary);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 17px;
+            transition: all .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .font-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.12);
+        }
+
+        /* Admin Support */
+        .reply-form-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .reply-form-row textarea {
+            flex: 1;
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .user-convo {
+            background: rgba(0,0,0,0.3);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .user-convo-header {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-convo-header span {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        /* Badges / Tags */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+
+        .badge-primary { 
+            background: rgba(108,99,255,0.22); 
+            color: var(--primary); 
+            border: 1.5px solid rgba(108,99,255,0.35); 
+        }
+        
+        .badge-success { 
+            background: rgba(0,217,126,0.18); 
+            color: var(--success); 
+            border: 1.5px solid rgba(0,217,126,0.3); 
+        }
+        
+        .badge-secondary { 
+            background: rgba(255,255,255,0.08); 
+            color: var(--text-muted); 
+            border: 1.5px solid var(--glass-border); 
+        }
+
+        /* Stats cards for admin */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 26px;
+            text-align: center;
+            transition: all .35s;
+        }
+
+        .stat-card:hover { 
+            border-color: rgba(108,99,255,0.35); 
+            transform: translateY(-4px); 
+        }
+        
+        .stat-card .stat-icon { 
+            font-size: 32px; 
+            margin-bottom: 10px; 
+        }
+        
+        .stat-card .stat-num { 
+            font-size: 32px; 
+            font-weight: 800; 
+            color: var(--primary); 
+        }
+        
+        .stat-card .stat-label { 
+            font-size: 12px; 
+            color: var(--text-muted); 
+            margin-top: 6px; 
+        }
+
+        /* Responsive */
+        @media (max-width:768px) {
+            .admin-layout { flex-direction: column; }
+            .admin-sidebar { width:100%; }
+            .admin-main { padding:24px; }
+            .content-grid { grid-template-columns:1fr; }
+            .support-form-row { flex-direction: column; }
+            .nav-inner { flex-wrap: wrap; }
+            .settings-grid { grid-template-columns:1fr; }
+            .login-card { padding: 40px 28px; }
+            .page-hero h1 { font-size: 32px; }
+        }
+
+        @media (max-width:480px) {
+            .manage-grid { grid-template-columns:1fr; }
+            .users-table th, .users-table td { padding:12px 14px; font-size:13px; }
+            .page-hero h1 { font-size:26px; }
+            .content-wrap { padding: 40px 20px; }
+            .support-wrap { padding: 0 20px 56px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Font Control - ADMIN ONLY -->
+<div id="fontControl" class="font-control hidden">
+    <span>فونت</span>
+    <button class="font-btn" onclick="decreaseFontSize()" title="کوچکتر">−</button>
+    <button class="font-btn" onclick="increaseFontSize()" title="بزرگتر">+</button>
+</div>
+
+<!-- Zoom Modal -->
+<div id="zoomModal" class="zoom-modal">
+    <div class="zoom-close" id="zoomClose">✕</div>
+    <div class="zoom-inner" id="zoomContent"></div>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage" class="page active">
+    <div class="login-wrap">
+        <div class="glass login-card">
+            <div class="login-logo">
+                <div class="logo-icon">🎙</div>
+                <h1>کانال عمو فلاح</h1>
+                <p>برای ورود اطلاعات خود را وارد کنید</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="firstName">نام</label>
+                    <input type="text" id="firstName" class="form-control" required autocomplete="off" placeholder="نام خود را وارد کنید">
+                </div>
+                <div class="form-group">
+                    <label for="lastName">نام خانوادگی</label>
+                    <input type="text" id="lastName" class="form-control" required autocomplete="off" placeholder="نام خانوادگی خود را وارد کنید">
+                </div>
+                <div class="form-group">
+                    <label for="phone">شماره تلفن</label>
+                    <input type="tel" id="phone" class="form-control" pattern="[0-9]{11}" placeholder="09123456789" required autocomplete="off">
+                </div>
+                <div id="adminCodeSection" class="form-group hidden">
+                    <label for="adminCode">کد امنیتی ادمین</label>
+                    <input type="password" id="adminCode" class="form-control" autocomplete="new-password" placeholder="کد را وارد کنید">
+                </div>
+                <div id="errorMessage" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary btn-block">ورود به سیستم</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===== USER PAGE ===== -->
+<div id="userPage" class="page">
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <div class="brand-icon">🎙</div>
+                <h2>کانال عمو فلاح &nbsp;<span id="userNameDisplay"></span></h2>
+            </div>
+            <div id="userNavButtons"></div>
+        </div>
+    </nav>
+
+    <div class="content-wrap">
+        <div class="page-hero">
+            <h1 id="pageTitleText">محتوای کانال</h1>
+            <p>جدیدترین محتواها و آثار ارزشمند</p>
+        </div>
+        <div id="contentDisplay" class="content-grid">
+            <div class="no-content">هنوز محتوایی اضافه نشده</div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner" id="footerContent">
+            <div class="footer-col">
+                <h3>کانال عمو فلاح</h3>
+                <p>محتوای ارزشمند و آموزنده</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="support-wrap">
+        <div class="support-box">
+            <h3>💬 ارتباط با پشتیبانی</h3>
+            <div class="messages-box" id="messagesContainer">
+                <div style="text-align:center; color:var(--text-muted); font-size:14px; padding:24px 0">هنوز پیامی ارسال نشده است</div>
+            </div>
+            <form class="support-form-row" id="supportForm">
+                <textarea id="supportMessage" class="form-control" placeholder="پیام خود را بنویسید..." required></textarea>
+                <button type="submit" class="btn btn-primary">ارسال</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div id="adminPage" class="page">
+    <div class="admin-navbar">
+        <div class="admin-brand">
+            <div class="brand-pill">ADMIN</div>
+            <h2>پنل مدیریت — <span style="color:var(--primary)" id="adminNameDisplay"></span></h2>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+            <button id="viewSiteBtn" class="btn btn-info">🌐 دیدن سایت</button>
+        </div>
+    </div>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="sidebar-title">محتوا</div>
+            <a href="#" class="menu-item active" data-section="upload"><span class="menu-icon">📷</span> افزودن تصویر/ویدیو</a>
+            <a href="#" class="menu-item" data-section="poem"><span class="menu-icon">📝</span> افزودن شعر</a>
+            <a href="#" class="menu-item" data-section="music"><span class="menu-icon">🎵</span> افزودن موزیک</a>
+            <a href="#" class="menu-item" data-section="manage"><span class="menu-icon">📁</span> مدیریت محتواها</a>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-title">ظاهر</div>
+            <a href="#" class="menu-item" data-section="settings"><span class="menu-icon">⚙️</span> تنظیمات سایت</a>
+            <a href="#" class="menu-item" data-section="footer"><span class="menu-icon">🔗</span> تنظیمات فوتر</a>
+            <a href="#" class="menu-item" data-section="advanced"><span class="menu-icon">🎨</span> تنظیمات پیشرفته</a>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-title">کاربران</div>
+            <a href="#" class="menu-item" data-section="support"><span class="menu-icon">💬</span> پشتیبانی</a>
+            <a href="#" class="menu-item" data-section="users"><span class="menu-icon">👥</span> لیست کاربران</a>
+        </aside>
+
+        <main class="admin-main">
+
+            <!-- Upload Section -->
+            <div id="uploadSection" class="admin-section active">
+                <div class="section-header">
+                    <h2>📷 افزودن محتوای جدید</h2>
+                    <p>تصویر یا ویدیو جدید اضافه کنید</p>
+                </div>
+                <div class="section-divider"></div>
+                <form id="uploadForm" class="upload-form-wrap">
+                    <div class="form-group">
+                        <label>نوع محتوا</label>
+                        <select id="contentType" class="form-control" required>
+                            <option value="">انتخاب کنید</option>
+                            <option value="image">🖼 تصویر</option>
+                            <option value="video">🎬 ویدیو</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>فایل</label>
+                        <input type="file" id="fileInput" class="form-control" accept="image/*,video/*" required>
+                        <div id="filePreview" class="file-drop">
+                            <div>
+                                <div class="drop-icon">📁</div>
+                                <div class="drop-text">فایل انتخاب نشده</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>عنوان</label>
+                        <input type="text" id="contentTitle" class="form-control" required placeholder="عنوان محتوا را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>توضیحات</label>
+                        <textarea id="contentDescription" class="form-control" rows="4" required placeholder="توضیحات محتوا..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 ذخیره محتوا</button>
+                </form>
+            </div>
+
+            <!-- Poem Section -->
+            <div id="poemSection" class="admin-section">
+                <div class="section-header">
+                    <h2>📝 افزودن شعر جدید</h2>
+                    <p>شعر یا متن ادبی جدید اضافه کنید</p>
+                </div>
+                <div class="section-divider"></div>
+                <form id="poemForm" class="upload-form-wrap">
+                    <div class="form-group">
+                        <label>عنوان شعر</label>
+                        <input type="text" id="poemTitle" class="form-control" required placeholder="عنوان شعر را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>شاعر (اختیاری)</label>
+                        <input type="text" id="poemAuthor" class="form-control" placeholder="نام شاعر">
+                    </div>
+                    <div class="form-group">
+                        <label>متن شعر</label>
+                        <textarea id="poemText" class="form-control" rows="12" placeholder="هر بیت را در یک خط بنویسید..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 ذخیره شعر</button>
+                </form>
+            </div>
+
+            <!-- Music Section -->
+            <div id="musicSection" class="admin-section">
+                <div class="section-header">
+                    <h2>🎵 افزودن موزیک جدید</h2>
+                    <p>فایل صوتی جدید اضافه کنید</p>
+                </div>
+                <div class="section-divider"></div>
+                <form id="musicForm" class="upload-form-wrap">
+                    <div class="form-group">
+                        <label>فایل موزیک</label>
+                        <input type="file" id="musicFile" class="form-control" accept="audio/*" required>
+                        <div id="musicPreview" class="file-drop">
+                            <div>
+                                <div class="drop-icon">🎵</div>
+                                <div class="drop-text">فایل انتخاب نشده</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>عنوان موزیک</label>
+                        <input type="text" id="musicTitle" class="form-control" required placeholder="عنوان موزیک را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label>خواننده / سازنده (اختیاری)</label>
+                        <input type="text" id="musicArtist" class="form-control" placeholder="نام خواننده یا سازنده">
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 ذخیره موزیک</button>
+                </form>
+            </div>
+
+            <!-- Manage Section -->
+            <div id="manageSection" class="admin-section">
+                <div class="section-header">
+                    <h2>📁 مدیریت محتواها</h2>
+                    <p>ویرایش و حذف محتواهای موجود</p>
+                </div>
+                <div class="section-divider"></div>
+                <div id="contentList" class="manage-grid">
+                    <div class="no-content">محتوایی وجود ندارد</div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settingsSection" class="admin-section">
+                <div class="section-header">
+                    <h2>⚙️ تنظیمات ظاهری</h2>
+                    <p>شخصی‌سازی ظاهر سایت</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>📝 متن‌های سایت</h3>
+                        <div class="form-group">
+                            <label>عنوان صفحه اصلی</label>
+                            <input type="text" id="titleText" class="form-control" placeholder="محتوای کانال">
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>🎨 رنگ‌بندی</h3>
+                        <div class="color-row">
+                            <label>گرادیانت ۱</label>
+                            <input type="color" id="gradientColor1" value="#667eea">
+                            <span class="color-val" id="gradientColor1Value">#667eea</span>
+                        </div>
+                        <div class="color-row">
+                            <label>گرادیانت ۲</label>
+                            <input type="color" id="gradientColor2" value="#764ba2">
+                            <span class="color-val" id="gradientColor2Value">#764ba2</span>
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>📐 چیدمان</h3>
+                        <div class="form-group">
+                            <label>تعداد ستون‌ها</label>
+                            <select id="gridColumns" class="form-control">
+                                <option value="2">۲ ستون</option>
+                                <option value="3" selected>۳ ستون</option>
+                                <option value="4">۴ ستون</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>🖼 ارتفاع تصاویر</h3>
+                        <div class="form-group">
+                            <label>ارتفاع (پیکسل)</label>
+                            <input type="number" id="imageHeight" class="form-control" min="180" max="500" value="280" placeholder="280">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+            </div>
+
+            <!-- Footer Section -->
+            <div id="footerSection" class="admin-section">
+                <div class="section-header">
+                    <h2>🔗 مدیریت فوتر</h2>
+                    <p>اطلاعات تماس و شبکه‌های اجتماعی</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>ℹ️ درباره ما</h3>
+                        <div class="form-group">
+                            <label>متن درباره</label>
+                            <textarea id="footerAbout" class="form-control" rows="4" placeholder="متن معرفی کانال..."></textarea>
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>📞 اطلاعات تماس</h3>
+                        <div class="form-group">
+                            <label>شماره تلفن</label>
+                            <input type="tel" id="footerPhone" class="form-control" placeholder="09123456789">
+                        </div>
+                        <div class="form-group">
+                            <label>ایمیل</label>
+                            <input type="email" id="footerEmail" class="form-control" placeholder="info@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>آدرس</label>
+                            <input type="text" id="footerAddress" class="form-control" placeholder="آدرس کامل">
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>📱 شبکه‌های اجتماعی</h3>
+                        <div class="form-group">
+                            <label>ایتا</label>
+                            <input type="url" id="socialEita" class="form-control" placeholder="https://eitaa.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label>تلگرام</label>
+                            <input type="url" id="socialTelegram" class="form-control" placeholder="https://t.me/...">
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>📲 شبکه‌های اجتماعی (ادامه)</h3>
+                        <div class="form-group">
+                            <label>اینستاگرام</label>
+                            <input type="url" id="socialInstagram" class="form-control" placeholder="https://instagram.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label>واتساپ</label>
+                            <input type="url" id="socialWhatsapp" class="form-control" placeholder="https://wa.me/...">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveFooterSettings()">💾 ذخیره تنظیمات فوتر</button>
+            </div>
+
+            <!-- Advanced Section -->
+            <div id="advancedSection" class="admin-section">
+                <div class="section-header">
+                    <h2>🎨 تنظیمات پیشرفته</h2>
+                    <p>کنترل دقیق‌تر ظاهر سایت</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>✨ انیمیشن‌ها</h3>
+                        <div class="form-group">
+                            <label>سرعت انیمیشن</label>
+                            <select id="animationSpeed" class="form-control">
+                                <option value="slow">آرام</option>
+                                <option value="normal" selected>عادی</option>
+                                <option value="fast">سریع</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>📏 فاصله‌گذاری</h3>
+                        <div class="form-group">
+                            <label>فاصله بین المان‌ها (پیکسل)</label>
+                            <input type="number" id="spacing" class="form-control" min="10" max="60" value="32" placeholder="32">
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>🔲 گوشه‌های گرد</h3>
+                        <div class="form-group">
+                            <label>شعاع (پیکسل)</label>
+                            <input type="number" id="borderRadius" class="form-control" min="0" max="32" value="20" placeholder="20">
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>🌓 سایه‌ها</h3>
+                        <div class="form-group">
+                            <label>شدت سایه</label>
+                            <select id="shadowIntensity" class="form-control">
+                                <option value="light">کم</option>
+                                <option value="medium" selected>متوسط</option>
+                                <option value="strong">زیاد</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveAdvancedSettings()">💾 ذخیره تنظیمات پیشرفته</button>
+            </div>
+
+            <!-- Support Section -->
+            <div id="supportSection" class="admin-section">
+                <div class="section-header">
+                    <h2>💬 پشتیبانی کاربران</h2>
+                    <p>پاسخ به پیام‌های ارسال شده</p>
+                </div>
+                <div class="section-divider"></div>
+                <div id="adminMessagesContainer">
+                    <div style="text-align:center;color:var(--text-muted);padding:48px 0">پیامی وجود ندارد</div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="usersSection" class="admin-section">
+                <div class="section-header">
+                    <h2>👥 لیست کاربران</h2>
+                    <p>مشاهده اطلاعات ثبت‌نام شدگان</p>
+                </div>
+                <div class="section-divider"></div>
+                <div id="statsRowContainer" class="stats-row"></div>
+                <div class="table-wrap">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>نام</th>
+                                <th>نام خانوادگی</th>
+                                <th>شماره تلفن</th>
+                                <th>تاریخ ثبت‌نام</th>
+                                <th>نوع</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:32px">کاربری ثبت نشده</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script>
+// ===== CONFIG =====
+const ADMIN_CONFIG = {
+    name: 'حسن',
+    lastname: 'فلاح',
+    phone: '09188197097',
+    code: 'ABC1213149087HAS'
+};
+
+const SPECIAL_USER = {
+    name: 'امیرحسین',
+    lastname: 'نادری'
+};
+
+// ===== NORMALIZE TEXT (برای حذف فاصله‌های اضافی) =====
+function normalizeText(text) {
+    return text.replace(/\s+/g, '').trim().toLowerCase();
+}
+
+// ===== ELEMENTS =====
+const pages = {
+    login: document.getElementById('loginPage'),
+    user:  document.getElementById('userPage'),
+    admin: document.getElementById('adminPage')
+};
+
+const loginForm       = document.getElementById('loginForm');
+const firstNameInput  = document.getElementById('firstName');
+const lastNameInput   = document.getElementById('lastName');
+const phoneInput      = document.getElementById('phone');
+const adminCodeSection= document.getElementById('adminCodeSection');
+const adminCodeInput  = document.getElementById('adminCode');
+const errorMessage    = document.getElementById('errorMessage');
+const fontControl     = document.getElementById('fontControl');
+
+// ===== ZOOM MODAL =====
+const zoomModal   = document.getElementById('zoomModal');
+const zoomContent = document.getElementById('zoomContent');
+const zoomClose   = document.getElementById('zoomClose');
+
+zoomClose.onclick = closeZoomModal;
+zoomModal.addEventListener('click', (e) => { if(e.target === zoomModal) closeZoomModal(); });
+
+function closeZoomModal() {
+    zoomModal.classList.remove('active');
+    zoomContent.innerHTML = '';
+}
+
+function openZoom(element, type) {
+    if (type === 'image') {
+        zoomContent.innerHTML = `<img src="${element.src}" alt="zoom">`;
+    } else if (type === 'video') {
+        zoomContent.innerHTML = `<video src="${element.src}" controls autoplay></video>`;
+    }
+    zoomModal.classList.add('active');
+}
+
+// ===== FONT SIZE (Admin Only) =====
+function increaseFontSize() {
+    const current = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--font-size')) || 15;
+    if (current < 24) {
+        const next = current + 2;
+        document.documentElement.style.setProperty('--font-size', next + 'px');
+        localStorage.setItem('adminFontSize', next);
+    }
+}
+
+function decreaseFontSize() {
+    const current = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--font-size')) || 15;
+    if (current > 11) {
+        const next = current - 2;
+        document.documentElement.style.setProperty('--font-size', next + 'px');
+        localStorage.setItem('adminFontSize', next);
+    }
+}
+
+// ===== PAGE SWITCH =====
+function showPage(name) {
+    Object.values(pages).forEach(p => p.classList.remove('active'));
+    setTimeout(() => {
+        pages[name].classList.add('active');
+    }, 100);
+}
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded', () => {
+    loadSettings();
+    loadAdvancedSettings();
+
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+        const user = JSON.parse(savedUser);
+        if (user.isAdmin) {
+            initAdminPage(user);
+        } else {
+            initUserPage(user);
+        }
+    }
+});
+
+// ===== LOGIN =====
+let loginAttempts = 0;
+const MAX_ATTEMPTS = 5;
+
+firstNameInput.addEventListener('input', checkAdminFields);
+lastNameInput.addEventListener('input', checkAdminFields);
+
+function checkAdminFields() {
+    const fn = firstNameInput.value.trim();
+    const ln = lastNameInput.value.trim();
+    if (fn === ADMIN_CONFIG.name && ln === ADMIN_CONFIG.lastname) {
+        adminCodeSection.classList.remove('hidden');
+        adminCodeInput.required = true;
+    } else {
+        adminCodeSection.classList.add('hidden');
+        adminCodeInput.required = false;
+        adminCodeInput.value = '';
+    }
+}
+
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (loginAttempts >= MAX_ATTEMPTS) {
+        showError('تعداد تلاش‌های شما به حد مجاز رسیده. لطفاً بعداً تلاش کنید.');
+        setTimeout(() => { loginAttempts = 0; }, 300000);
+        return;
+    }
+
+    const fn    = firstNameInput.value.trim();
+    const ln    = lastNameInput.value.trim();
+    const phone = phoneInput.value.trim();
+
+    if (!/^09[0-9]{9}$/.test(phone)) {
+        showError('شماره تلفن باید با ۰۹ شروع شده و ۱۱ رقم باشد');
+        return;
+    }
+
+    // Admin check
+    if (fn === ADMIN_CONFIG.name && ln === ADMIN_CONFIG.lastname && phone === ADMIN_CONFIG.phone) {
+        const code = adminCodeInput.value;
+        if (code !== ADMIN_CONFIG.code) {
+            loginAttempts++;
+            showError(`کد امنیتی اشتباه است (تلاش ${loginAttempts}/${MAX_ATTEMPTS})`);
+            adminCodeInput.value = '';
+            return;
+        }
+        loginAttempts = 0;
+        const user = { firstName: fn, lastName: ln, phone, isAdmin: true, loginDate: new Date().toISOString() };
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        saveUserToList(user);
+        initAdminPage(user);
+        loginForm.reset();
+        adminCodeSection.classList.add('hidden');
+        return;
+    }
+
+    // Special user check (با نرمال‌سازی متن برای حذف فاصله)
+    const normalizedFn = normalizeText(fn);
+    const normalizedLn = normalizeText(ln);
+    const normalizedSpecialName = normalizeText(SPECIAL_USER.name);
+    const normalizedSpecialLastname = normalizeText(SPECIAL_USER.lastname);
+
+    if (normalizedFn === normalizedSpecialName && normalizedLn === normalizedSpecialLastname) {
+        const user = { firstName: fn, lastName: ln, phone, isAdmin: false, isSpecial: true, loginDate: new Date().toISOString() };
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        saveUserToList(user);
+        initUserPage(user);
+        loginForm.reset();
+        return;
+    }
+
+    // Normal user
+    const user = { firstName: fn, lastName: ln, phone, isAdmin: false, isSpecial: false, loginDate: new Date().toISOString() };
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    saveUserToList(user);
+    initUserPage(user);
+    loginForm.reset();
+});
+
+function showError(msg) {
+    errorMessage.textContent = msg;
+    errorMessage.classList.add('show');
+    setTimeout(() => errorMessage.classList.remove('show'), 5000);
+}
+
+function saveUserToList(user) {
+    let users = JSON.parse(localStorage.getItem('usersList') || '[]');
+    if (!users.some(u => u.phone === user.phone)) {
+        users.push(user);
+        localStorage.setItem('usersList', JSON.stringify(users));
+    }
+}
+
+// ===== USER PAGE =====
+function initUserPage(user) {
+    // Hide font control for users
+    fontControl.classList.add('hidden');
+
+    document.getElementById('userNameDisplay').textContent = `${user.firstName} ${user.lastName}`;
+
+    const btns = document.getElementById('userNavButtons');
+    if (user.isSpecial) {
+        btns.innerHTML = '<button id="userLogoutBtn" class="btn btn-secondary">خروج از حساب</button>';
+        document.getElementById('userLogoutBtn').addEventListener('click', handleUserLogout);
+    } else {
+        btns.innerHTML = '';
+    }
+
+    showPage('user');
+    displayContent();
+    displayFooter();
+    loadUserMessages(user);
+}
+
+function handleUserLogout() {
+    if (confirm('آیا مطمئن هستید که می‌خواهید خارج شوید؟')) {
+        localStorage.removeItem('currentUser');
+        showPage('login');
+    }
+}
+
+// ===== ADMIN PAGE =====
+function initAdminPage(user) {
+    // Show font control for admin
+    fontControl.classList.remove('hidden');
+
+    const savedFontSize = localStorage.getItem('adminFontSize');
+    if (savedFontSize) {
+        document.documentElement.style.setProperty('--font-size', savedFontSize + 'px');
+    }
+
+    document.getElementById('adminNameDisplay').textContent = `${user.firstName} ${user.lastName}`;
+    showPage('admin');
+    displayContentInAdmin();
+    displayUsers();
+    loadAdminMessages();
+    loadSettingsToForm();
+    loadFooterSettingsToForm();
+    loadAdvancedSettingsToForm();
+}
+
+// View site button
+document.getElementById('viewSiteBtn').addEventListener('click', () => {
+    const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+
+    // Hide font control when viewing site
+    fontControl.classList.add('hidden');
+
+    document.getElementById('userNameDisplay').textContent = `${user.firstName} ${user.lastName}`;
+
+    const btns = document.getElementById('userNavButtons');
+    btns.innerHTML = '<button id="backToAdminBtn" class="btn btn-info">← بازگشت به پنل</button>';
+    document.getElementById('backToAdminBtn').addEventListener('click', () => {
+        fontControl.classList.remove('hidden');
+        showPage('admin');
+    });
+
+    displayContent();
+    displayFooter();
+    loadUserMessages(user);
+    showPage('user');
+});
+
+// ===== ADMIN MENU =====
+document.querySelectorAll('.menu-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+        item.classList.add('active');
+        const sec = item.dataset.section;
+        setTimeout(() => {
+            const el = document.getElementById(`${sec}Section`);
+            if (el) el.classList.add('active');
+        }, 50);
+        if (sec === 'manage') displayContentInAdmin();
+        else if (sec === 'users') displayUsers();
+        else if (sec === 'support') loadAdminMessages();
+    });
+});
+
+// ===== CONTENT TYPE & FILE PREVIEW =====
+const contentTypeSelect = document.getElementById('contentType');
+const fileInput         = document.getElementById('fileInput');
+
+contentTypeSelect.addEventListener('change', () => {
+    const t = contentTypeSelect.value;
+    fileInput.accept = t === 'image' ? 'image/*' : 'video/*';
+    fileInput.value = '';
+    document.getElementById('filePreview').innerHTML = '<div><div class="drop-icon">📁</div><div class="drop-text">فایل انتخاب نشده</div></div>';
+});
+
+fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const preview = document.getElementById('filePreview');
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        const t = contentTypeSelect.value;
+        preview.innerHTML = t === 'image'
+            ? `<img src="${ev.target.result}" alt="preview">`
+            : `<video src="${ev.target.result}" controls></video>`;
+    };
+    reader.readAsDataURL(file);
+});
+
+// ===== UPLOAD FORM =====
+document.getElementById('uploadForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const file = fileInput.files[0];
+    if (!file) { alert('لطفاً فایل انتخاب کنید'); return; }
+    const type  = contentTypeSelect.value;
+    const title = document.getElementById('contentTitle').value.trim();
+    const desc  = document.getElementById('contentDescription').value.trim();
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        saveContent({ id: Date.now(), type, fileData: ev.target.result, title, description: desc, uploadDate: new Date().toISOString() });
+        e.target.reset();
+        document.getElementById('filePreview').innerHTML = '<div><div class="drop-icon">📁</div><div class="drop-text">فایل انتخاب نشده</div></div>';
+        alert('محتوا با موفقیت ذخیره شد ✅');
+        displayContentInAdmin();
+    };
+    reader.readAsDataURL(file);
+});
+
+// ===== POEM FORM =====
+document.getElementById('poemForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title  = document.getElementById('poemTitle').value.trim();
+    const author = document.getElementById('poemAuthor').value.trim();
+    const text   = document.getElementById('poemText').value.trim();
+    saveContent({ id: Date.now(), type: 'poem', title, author, text, uploadDate: new Date().toISOString() });
+    e.target.reset();
+    alert('شعر با موفقیت ذخیره شد ✅');
+    displayContentInAdmin();
+});
+
+// ===== MUSIC FORM =====
+const musicFileInput = document.getElementById('musicFile');
+musicFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const preview = document.getElementById('musicPreview');
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        preview.innerHTML = `<audio src="${ev.target.result}" controls></audio>`;
+    };
+    reader.readAsDataURL(file);
+});
+
+document.getElementById('musicForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const file = musicFileInput.files[0];
+    if (!file) { alert('لطفاً فایل موزیک انتخاب کنید'); return; }
+    const title  = document.getElementById('musicTitle').value.trim();
+    const artist = document.getElementById('musicArtist').value.trim();
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        saveContent({ id: Date.now(), type: 'music', fileData: ev.target.result, title, artist, uploadDate: new Date().toISOString() });
+        e.target.reset();
+        document.getElementById('musicPreview').innerHTML = '<div><div class="drop-icon">🎵</div><div class="drop-text">فایل انتخاب نشده</div></div>';
+        alert('موزیک با موفقیت ذخیره شد ✅');
+        displayContentInAdmin();
+    };
+    reader.readAsDataURL(file);
+});
+
+// ===== CONTENT STORAGE =====
+function saveContent(content) {
+    const contents = getContents();
+    contents.push(content);
+    localStorage.setItem('contents', JSON.stringify(contents));
+}
+
+function getContents() {
+    return JSON.parse(localStorage.getItem('contents') || '[]');
+}
+
+function deleteContent(id) {
+    if (!confirm('آیا مطمئن هستید که می‌خواهید این محتوا را حذف کنید؟')) return;
+    const filtered = getContents().filter(c => c.id !== id);
+    localStorage.setItem('contents', JSON.stringify(filtered));
+    displayContentInAdmin();
+    displayContent();
+}
+
+function editContent(id) {
+    const content = getContents().find(c => c.id === id);
+    if (!content) return;
+
+    if (content.type === 'poem') {
+        document.getElementById('poemTitle').value  = content.title;
+        document.getElementById('poemAuthor').value = content.author || '';
+        document.getElementById('poemText').value   = content.text;
+        switchAdminSection('poem');
+    } else if (content.type === 'music') {
+        document.getElementById('musicTitle').value  = content.title;
+        document.getElementById('musicArtist').value = content.artist || '';
+        switchAdminSection('music');
+    } else {
+        document.getElementById('contentType').value       = content.type;
+        document.getElementById('contentTitle').value      = content.title;
+        document.getElementById('contentDescription').value= content.description;
+        switchAdminSection('upload');
+    }
+
+    deleteContent(id);
+    alert('محتوا برای ویرایش آماده شد. تغییرات را اعمال کرده و ذخیره کنید.');
+}
+
+function switchAdminSection(section) {
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    const menuItem = document.querySelector(`[data-section="${section}"]`);
+    if (menuItem) menuItem.classList.add('active');
+    setTimeout(() => {
+        const el = document.getElementById(`${section}Section`);
+        if (el) el.classList.add('active');
+    }, 50);
+}
+
+// ===== DISPLAY CONTENT (User) =====
+function displayContent() {
+    const contents  = getContents();
+    const container = document.getElementById('contentDisplay');
+
+    if (contents.length === 0) {
+        container.innerHTML = '<div class="no-content">هنوز محتوایی اضافه نشده</div>';
+        return;
+    }
+
+    container.innerHTML = contents.map(c => {
+        if (c.type === 'poem') {
+            return `
+            <div class="content-item poem-card">
+                <h3>${escHtml(c.title)}</h3>
+                ${c.author ? `<div class="poem-author">✍️ ${escHtml(c.author)}</div>` : ''}
+                <p class="poem-text">${escHtml(c.text)}</p>
+            </div>`;
+        }
+        if (c.type === 'music') {
+            return `
+            <div class="content-item music-card">
+                <div class="music-icon">🎵</div>
+                <h3>${escHtml(c.title)}</h3>
+                ${c.artist ? `<div class="music-artist">${escHtml(c.artist)}</div>` : ''}
+                <audio src="${c.fileData}" controls></audio>
+            </div>`;
+        }
+        return `
+        <div class="content-item" onclick="openZoom(this.querySelector('.content-media'),'${c.type}')">
+            ${c.type === 'image'
+                ? `<img src="${c.fileData}" alt="${escHtml(c.title)}" class="content-media">`
+                : `<video src="${c.fileData}" class="content-media"></video>`
+            }
+            <div class="content-body">
+                <h3>${escHtml(c.title)}</h3>
+                <p>${escHtml(c.description)}</p>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ===== DISPLAY CONTENT (Admin) =====
+function displayContentInAdmin() {
+    const contents  = getContents();
+    const container = document.getElementById('contentList');
+
+    if (contents.length === 0) {
+        container.innerHTML = '<div class="no-content" style="grid-column:1/-1">محتوایی وجود ندارد</div>';
+        return;
+    }
+
+    container.innerHTML = contents.map(c => {
+        if (c.type === 'poem') {
+            return `
+            <div class="manage-card poem-manage-card">
+                <div class="manage-card-body">
+                    <h4>📝 ${escHtml(c.title)}</h4>
+                    ${c.author ? `<span class="badge badge-primary" style="margin-bottom:12px;display:inline-block">✍️ ${escHtml(c.author)}</span>` : ''}
+                    <p class="poem-preview-text">${escHtml(c.text)}</p>
+                    <div class="manage-card-actions">
+                        <button class="btn btn-warning" onclick="editContent(${c.id})">✏️ ویرایش</button>
+                        <button class="btn btn-danger" onclick="deleteContent(${c.id})">🗑 حذف</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+        if (c.type === 'music') {
+            return `
+            <div class="manage-card">
+                <div class="manage-card-body">
+                    <h4>🎵 ${escHtml(c.title)}</h4>
+                    ${c.artist ? `<p>${escHtml(c.artist)}</p>` : ''}
+                    <audio src="${c.fileData}" controls style="width:100%;margin:14px 0;"></audio>
+                    <div class="manage-card-actions">
+                        <button class="btn btn-warning" onclick="editContent(${c.id})">✏️ ویرایش</button>
+                        <button class="btn btn-danger" onclick="deleteContent(${c.id})">🗑 حذف</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+        return `
+        <div class="manage-card">
+            ${c.type === 'image'
+                ? `<img src="${c.fileData}" alt="${escHtml(c.title)}" class="manage-card-media">`
+                : `<video src="${c.fileData}" class="manage-card-media"></video>`
+            }
+            <div class="manage-card-body">
+                <h4>${escHtml(c.title)}</h4>
+                <p>${escHtml(c.description)}</p>
+                <div class="manage-card-actions">
+                    <button class="btn btn-warning" onclick="editContent(${c.id})">✏️ ویرایش</button>
+                    <button class="btn btn-danger" onclick="deleteContent(${c.id})">🗑 حذف</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ===== USERS =====
+function displayUsers() {
+    const users  = JSON.parse(localStorage.getItem('usersList') || '[]');
+    const tbody  = document.getElementById('usersTableBody');
+    const statsEl= document.getElementById('statsRowContainer');
+
+    // Stats
+    const totalContents = getContents().length;
+    const totalMessages = JSON.parse(localStorage.getItem('supportMessages') || '[]').length;
+    statsEl.innerHTML = `
+        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-num">${users.length}</div><div class="stat-label">کاربران ثبت‌نام شده</div></div>
+        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-num">${totalContents}</div><div class="stat-label">محتواها</div></div>
+        <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-num">${totalMessages}</div><div class="stat-label">پیام‌های پشتیبانی</div></div>
+    `;
+
+    if (users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:32px">کاربری ثبت نشده</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = users.map((u, i) => `
+        <tr>
+            <td>${i + 1}</td>
+            <td>${escHtml(u.firstName)}</td>
+            <td>${escHtml(u.lastName)}</td>
+            <td>${escHtml(u.phone)}</td>
+            <td>${new Date(u.loginDate).toLocaleDateString('fa-IR')}</td>
+            <td>${u.isAdmin ? '<span class="badge badge-primary">ادمین</span>' : u.isSpecial ? '<span class="badge badge-success">ویژه</span>' : '<span class="badge badge-secondary">عادی</span>'}</td>
+        </tr>
+    `).join('');
+}
+
+// ===== SETTINGS =====
+function saveSettings() {
+    const s = {
+        titleText:      document.getElementById('titleText').value || 'محتوای کانال',
+        gradientColor1: document.getElementById('gradientColor1').value,
+        gradientColor2: document.getElementById('gradientColor2').value,
+        gridColumns:    document.getElementById('gridColumns').value,
+        imageHeight:    document.getElementById('imageHeight').value || '280'
+    };
+    localStorage.setItem('siteSettings', JSON.stringify(s));
+    applySettings(s);
+    alert('تنظیمات ذخیره شد ✅');
+}
+
+function loadSettings() {
+    const s = JSON.parse(localStorage.getItem('siteSettings') || 'null');
+    if (s) applySettings(s);
+}
+
+function loadSettingsToForm() {
+    const s = JSON.parse(localStorage.getItem('siteSettings') || 'null');
+    if (!s) return;
+    document.getElementById('titleText').value      = s.titleText || '';
+    document.getElementById('gradientColor1').value = s.gradientColor1 || '#667eea';
+    document.getElementById('gradientColor2').value = s.gradientColor2 || '#764ba2';
+    document.getElementById('gridColumns').value    = s.gridColumns || '3';
+    document.getElementById('imageHeight').value    = s.imageHeight || '280';
+    document.getElementById('gradientColor1Value').textContent = s.gradientColor1 || '#667eea';
+    document.getElementById('gradientColor2Value').textContent = s.gradientColor2 || '#764ba2';
+}
+
+function applySettings(s) {
+    const titleEl = document.getElementById('pageTitleText');
+    if (titleEl) titleEl.textContent = s.titleText || 'محتوای کانال';
+
+    const minSize = s.gridColumns === '2' ? '420px' : s.gridColumns === '4' ? '260px' : '340px';
+    const existing = document.getElementById('dynamic-settings-style');
+    if (existing) existing.remove();
+    const style = document.createElement('style');
+    style.id = 'dynamic-settings-style';
+    style.textContent = `
+        .content-grid { grid-template-columns:repeat(auto-fill, minmax(${minSize},1fr)) !important; }
+.content-media { height: ${s.imageHeight || 280}px !important; }
+`;
+document.head.appendChild(style);
+}
+document.getElementById('gradientColor1').addEventListener('input', (e) => {
+document.getElementById('gradientColor1Value').textContent = e.target.value;
+});
+document.getElementById('gradientColor2').addEventListener('input', (e) => {
+document.getElementById('gradientColor2Value').textContent = e.target.value;
+});
+// ===== FOOTER SETTINGS =====
+function saveFooterSettings() {
+const s = {
+about:           document.getElementById('footerAbout').value,
+phone:           document.getElementById('footerPhone').value,
+email:           document.getElementById('footerEmail').value,
+address:         document.getElementById('footerAddress').value,
+socialEita:      document.getElementById('socialEita').value,
+socialTelegram:  document.getElementById('socialTelegram').value,
+socialInstagram: document.getElementById('socialInstagram').value,
+socialWhatsapp:  document.getElementById('socialWhatsapp').value
+};
+localStorage.setItem('footerSettings', JSON.stringify(s));
+displayFooter();
+alert('تنظیمات فوتر ذخیره شد ✅');
+}
+function loadFooterSettingsToForm() {
+const s = JSON.parse(localStorage.getItem('footerSettings') || 'null');
+if (!s) return;
+document.getElementById('footerAbout').value    = s.about    || '';
+document.getElementById('footerPhone').value    = s.phone    || '';
+document.getElementById('footerEmail').value    = s.email    || '';
+document.getElementById('footerAddress').value  = s.address  || '';
+document.getElementById('socialEita').value     = s.socialEita      || '';
+document.getElementById('socialTelegram').value = s.socialTelegram  || '';
+document.getElementById('socialInstagram').value= s.socialInstagram || '';
+document.getElementById('socialWhatsapp').value = s.socialWhatsapp  || '';
+}
+function displayFooter() {
+const s   = JSON.parse(localStorage.getItem('footerSettings') || 'null');
+const el  = document.getElementById('footerContent');
+if (!s || (!s.about && !s.phone && !s.email && !s.address &&
+!s.socialEita && !s.socialTelegram && !s.socialInstagram && !s.socialWhatsapp)) {
+el.innerHTML = 'کانال عمو فلاحمحتوای ارزشمند و آموزنده';
+return;
+}
+let html = '';
+if (s.about) html += <div class="footer-col"><h3>درباره ما</h3><p>${escHtml(s.about)}</p></div>;
+if (s.phone || s.email || s.address) {
+html += <div class="footer-col"><h3>تماس با ما</h3> ${s.phone   ? 📞 {escHtml(s.phone)}📧 {escHtml(s.email)}: ''} ${s.address ?📍 ${escHtml(s.address)} : ''} </div>;
+}
+const socials = [];
+if (s.socialEita)      socials.push(<a href="${s.socialEita}" class="social-link" target="_blank">ایتا</a>);
+if (s.socialTelegram)  socials.push(<a href="${s.socialTelegram}" class="social-link" target="_blank">تلگرام</a>);
+if (s.socialInstagram) socials.push(<a href="${s.socialInstagram}" class="social-link" target="_blank">اینستاگرام</a>);
+if (s.socialWhatsapp)  socials.push(<a href="${s.socialWhatsapp}" class="social-link" target="_blank">واتساپ</a>);
+if (socials.length) {
+html += <div class="footer-col"><h3>شبکه‌های اجتماعی</h3><div class="social-links">${socials.join('')}</div></div>;
+}
+el.innerHTML = html;
+}
+// ===== ADVANCED SETTINGS =====
+function saveAdvancedSettings() {
+const s = {
+animationSpeed:  document.getElementById('animationSpeed').value,
+spacing:         document.getElementById('spacing').value || '32',
+borderRadius:    document.getElementById('borderRadius').value || '20',
+shadowIntensity: document.getElementById('shadowIntensity').value
+};
+localStorage.setItem('advancedSettings', JSON.stringify(s));
+applyAdvancedSettings(s);
+alert('تنظیمات پیشرفته ذخیره شد ✅');
+}
+function loadAdvancedSettings() {
+const s = JSON.parse(localStorage.getItem('advancedSettings') || 'null');
+if (s) applyAdvancedSettings(s);
+}
+function loadAdvancedSettingsToForm() {
+const s = JSON.parse(localStorage.getItem('advancedSettings') || 'null');
+if (!s) return;
+document.getElementById('animationSpeed').value  = s.animationSpeed  || 'normal';
+document.getElementById('spacing').value         = s.spacing         || '32';
+document.getElementById('borderRadius').value    = s.borderRadius    || '20';
+document.getElementById('shadowIntensity').value = s.shadowIntensity || 'medium';
+}
+function applyAdvancedSettings(s) {
+const dur = s.animationSpeed === 'slow' ? '.8s' : s.animationSpeed === 'fast' ? '.25s' : '.5s';
+const shadow = s.shadowIntensity === 'light' ? '0 5px 20px rgba(0,0,0,0.25)'
+: s.shadowIntensity === 'strong' ? '0 20px 60px rgba(0,0,0,0.6)'
+: '0 10px 40px rgba(0,0,0,0.4)';
+const existing = document.getElementById('dynamic-advanced-style');
+if (existing) existing.remove();
+const style = document.createElement('style');
+style.id = 'dynamic-advanced-style';
+style.textContent = .page.active { animation-duration: ${dur} !important; } .content-grid { gap: ${s.spacing || 32}px !important; } .content-item, .glass, .manage-card, .settings-card, .support-box { border-radius: ${s.borderRadius || 20}px !important; } .content-item { box-shadow: ${shadow} !important; };
+document.head.appendChild(style);
+}
+// ===== SUPPORT =====
+document.getElementById('supportForm').addEventListener('submit', (e) => {
+e.preventDefault();
+const text = document.getElementById('supportMessage').value.trim();
+if (!text) return;
+const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+const msg = {
+id: Date.now(),
+userId: user.phone,
+userName: ${user.firstName} ${user.lastName},
+text,
+isAdmin: false,
+timestamp: new Date().toISOString()
+};
+const msgs = JSON.parse(localStorage.getItem('supportMessages') || '[]');
+msgs.push(msg);
+localStorage.setItem('supportMessages', JSON.stringify(msgs));
+document.getElementById('supportMessage').value = '';
+loadUserMessages(user);
+alert('پیام ارسال شد ✅');
+});
+function loadUserMessages(user) {
+if (!user) user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+const msgs     = JSON.parse(localStorage.getItem('supportMessages') || '[]');
+const myMsgs   = msgs.filter(m => m.userId === user.phone);
+const container= document.getElementById('messagesContainer');
+if (myMsgs.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:14px;padding:24px 0">هنوز پیامی ارسال نشده است</div>';
+    return;
+}
+
+container.innerHTML = myMsgs.map(m => `
+    <div class="message ${m.isAdmin ? 'admin' : 'user'}">
+        <div class="msg-header">${m.isAdmin ? 'پشتیبانی' : 'شما'}</div>
+        <div class="msg-text">${escHtml(m.text)}</div>
+        <div class="msg-time">${new Date(m.timestamp).toLocaleString('fa-IR')}</div>
+    </div>
+`).join('');
+container.scrollTop = container.scrollHeight;
+}
+function loadAdminMessages() {
+const msgs      = JSON.parse(localStorage.getItem('supportMessages') || '[]');
+const container = document.getElementById('adminMessagesContainer');
+if (msgs.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:48px 0">پیامی وجود ندارد</div>';
+    return;
+}
+
+const grouped = {};
+msgs.forEach(m => {
+    if (!grouped[m.userId]) grouped[m.userId] = [];
+    grouped[m.userId].push(m);
+});
+
+container.innerHTML = Object.keys(grouped).map(uid => {
+    const userMsgs = grouped[uid];
+    const uname    = userMsgs[0].userName;
+    return `
+    <div class="user-convo">
+        <div class="user-convo-header">
+            👤 ${escHtml(uname)} <span>(${escHtml(uid)})</span>
+        </div>
+        ${userMsgs.map(m => `
+            <div class="message ${m.isAdmin ? 'admin' : 'user'}">
+                <div class="msg-header">${m.isAdmin ? 'شما (ادمین)' : escHtml(uname)}</div>
+                <div class="msg-text">${escHtml(m.text)}</div>
+                <div class="msg-time">${new Date(m.timestamp).toLocaleString('fa-IR')}</div>
+            </div>
+        `).join('')}
+        <form onsubmit="replyToUser(event,'${uid}','${uname}')" class="reply-form-row">
+            <textarea class="form-control" placeholder="پاسخ شما..." required></textarea>
+            <button type="submit" class="btn btn-primary">ارسال پاسخ</button>
+        </form>
+    </div>`;
+}).join('');
+}
+function replyToUser(event, userId, userName) {
+event.preventDefault();
+const textarea = event.target.querySelector('textarea');
+const text     = textarea.value.trim();
+if (!text) return;
+const msg = {
+id:        Date.now(),
+userId,
+userName,
+text,
+isAdmin:   true,
+timestamp: new Date().toISOString()
+};
+const msgs = JSON.parse(localStorage.getItem('supportMessages') || '[]');
+msgs.push(msg);
+localStorage.setItem('supportMessages', JSON.stringify(msgs));
+textarea.value = '';
+loadAdminMessages();
+alert('پاسخ ارسال شد ✅');
+}
+// ===== UTILS =====
+function escHtml(str) {
+if (!str) return '';
+return String(str)
+.replace(/&/g,'&')
+.replace(/</g,'<')
+.replace(/>/g,'>')
+.replace(/"/g,'"');
+}
+// ===== EXPOSE GLOBALS =====
+window.deleteContent       = deleteContent;
+window.editContent         = editContent;
+window.saveSettings        = saveSettings;
+window.saveFooterSettings  = saveFooterSettings;
+window.saveAdvancedSettings= saveAdvancedSettings;
+window.replyToUser         = replyToUser;
+window.openZoom            = openZoom;
+window.increaseFontSize    = increaseFontSize;
+window.decreaseFontSize    = decreaseFontSize;
+</script>
+</body>
+</html>
